@@ -87,6 +87,7 @@ export const en = {
     home: "Home",
     marketplace: "Marketplace",
     myBusinesses: "My businesses",
+    contentCreator: "Content Creator",
     admin: "Admin",
     login: "Sign in",
     logout: "Sign out",

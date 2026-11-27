@@ -89,6 +89,7 @@ export const am: Dictionary = {
     home: "መጀመሪያ",
     marketplace: "ገበያ ቦታ",
     myBusinesses: "የእኔ ትዕዛዝ ደረጃዎች",
+    contentCreator: "ይዘት ፈጣሪ",
     admin: "አስተዳደር",
     login: "ግባ",
     logout: "ውጣ",

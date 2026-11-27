@@ -490,3 +490,70 @@ export async function publishStoreToSocialMediaAction(businessId: string): Promi
     };
   }
 }
+
+export async function openContentCreatorAction(): Promise<{
+  ok: boolean;
+  viewUrl?: string;
+  error?: string;
+}> {
+  const user = await requireUser();
+
+  let baseUrl = (process.env.CONTENT_CREATION_APP_BASE_URL || "").trim().replace(/\/+$/, "");
+  const apiKey = (process.env.CONTENT_CREATION_MS_INTEGRATION_API_KEY || "").trim();
+
+  if (!baseUrl || !apiKey) {
+    return {
+      ok: false,
+      error:
+        "Content creation service is not configured. Please set CONTENT_CREATION_APP_BASE_URL and CONTENT_CREATION_MS_INTEGRATION_API_KEY in .env.",
+    };
+  }
+
+  if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
+    baseUrl = `http://${baseUrl}`;
+  }
+
+  const payload = {
+    name: user.name,
+    email: user.email,
+  };
+
+  try {
+    const res = await fetch(`${baseUrl}/api/v1/integrations/contents`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-API-Key": apiKey,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      let errMsg = `Failed to connect to Content Creator (${res.status})`;
+      try {
+        const errorJson = await res.json();
+        if (errorJson.detail) {
+          errMsg =
+            typeof errorJson.detail === "string"
+              ? errorJson.detail
+              : JSON.stringify(errorJson.detail);
+        } else if (errorJson.message) {
+          errMsg = errorJson.message;
+        }
+      } catch {}
+      return { ok: false, error: errMsg };
+    }
+
+    const data = await res.json();
+    if (!data.view_url) {
+      return { ok: false, error: "The response did not contain a valid view_url." };
+    }
+
+    return { ok: true, viewUrl: data.view_url };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to connect to Content Creation service.",
+    };
+  }
+}

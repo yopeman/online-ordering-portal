@@ -1,10 +1,20 @@
 "use client";
 
-import { LogOut, ShieldCheck, ShoppingCart, ChartNoAxesCombined, UserCircle2 } from "lucide-react";
+import { useState } from "react";
+import {
+  LogOut,
+  ShieldCheck,
+  ShoppingCart,
+  ChartNoAxesCombined,
+  UserCircle2,
+  Sparkles,
+  Loader2,
+} from "lucide-react";
 
 import { Dropdown } from "@/components/ui/dropdown";
 import { Avatar } from "@/components/ui/avatar";
 import { useApp } from "@/components/providers/app-provider";
+import { openContentCreatorAction } from "@/app/actions/businesses";
 
 export interface UserMenuData {
   name: string;
@@ -19,6 +29,23 @@ export interface UserMenuData {
  */
 export function UserMenu({ name, email, image, isAdmin }: UserMenuData) {
   const { t } = useApp();
+  const [loading, setLoading] = useState(false);
+
+  const handleOpenContentCreator = async () => {
+    setLoading(true);
+    try {
+      const result = await openContentCreatorAction();
+      if (result.ok && result.viewUrl) {
+        window.location.href = result.viewUrl;
+      } else {
+        alert(result.error || "Failed to open Content Creator app.");
+        setLoading(false);
+      }
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to open Content Creator app.");
+      setLoading(false);
+    }
+  };
 
   return (
     <Dropdown
@@ -40,6 +67,19 @@ export function UserMenu({ name, email, image, isAdmin }: UserMenuData) {
           label: t("nav.myBusinesses"),
           icon: ChartNoAxesCombined,
           href: "/businesses",
+        },
+        {
+          key: "content-creator",
+          label: (
+            <span className="flex items-center justify-between w-full">
+              <span>{t("nav.contentCreator")}</span>
+              {loading ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-primary ml-auto" />
+              ) : null}
+            </span>
+          ),
+          icon: Sparkles,
+          onSelect: handleOpenContentCreator,
         },
         ...(isAdmin
           ? [

@@ -89,6 +89,7 @@ export const aa: Dictionary = {
     home: "Ari",
     marketplace: "Qadaaga",
     myBusinesses: "Yi daldalitte",
+    contentCreator: "Content Creator",
     admin: "Bulcha",
     login: "Cula",
     logout: "Yawqe",

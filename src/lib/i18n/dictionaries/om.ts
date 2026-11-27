@@ -89,6 +89,7 @@ export const om: Dictionary = {
     home: "Mana",
     marketplace: "Gabaa gabaa",
     myBusinesses: "Daldalaan koo",
+    contentCreator: "Uumaa Qabiyyee",
     admin: "Bulchaa",
     login: "Seenaa",
     logout: "Baajjii",

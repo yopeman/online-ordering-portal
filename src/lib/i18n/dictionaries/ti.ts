@@ -89,6 +89,7 @@ export const ti: Dictionary = {
     home: "መጀመሪያ",
     marketplace: "ገበያ ቦታ",
     myBusinesses: "የእኔ ትዕዛዝ ደረጃዎች",
+    contentCreator: "ፈጣሪ ትሕዝቶ",
     admin: "አስተዳደር",
     login: "ግባ",
     logout: "ውጣ",
