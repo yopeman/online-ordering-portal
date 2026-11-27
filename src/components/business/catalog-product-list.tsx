@@ -10,6 +10,7 @@ import {
   Paperclip,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
@@ -319,6 +320,26 @@ export function CatalogProductList({
                       title={t("common.shareProduct")}
                       className="h-8 w-8 !p-0"
                     />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setNewlyCreatedProduct({
+                          id: product.id,
+                          name: product.name,
+                          slug: product.slug,
+                          category: product.category,
+                          description: product.description,
+                          price: product.price,
+                          currency: product.currency,
+                          image: coverImage,
+                        })
+                      }
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-primary-border hover:bg-primary-soft hover:text-primary cursor-pointer"
+                      aria-label={t("catalog.publishSocialTitle")}
+                      title={t("catalog.publishSocialTitle")}
+                    >
+                      <Sparkles className="h-4 w-4" />
+                    </button>
                     <Link
                       href={withRemark(`/products/${product.slug}`, "dashboard")}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
@@ -422,6 +443,26 @@ export function CatalogProductList({
                       title={t("common.shareProduct")}
                       className="h-8 w-8 !p-0"
                     />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setNewlyCreatedProduct({
+                          id: product.id,
+                          name: product.name,
+                          slug: product.slug,
+                          category: product.category,
+                          description: product.description,
+                          price: product.price,
+                          currency: product.currency,
+                          image: coverImage,
+                        })
+                      }
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-primary-border hover:bg-primary-soft hover:text-primary cursor-pointer"
+                      aria-label={t("catalog.publishSocialTitle")}
+                      title={t("catalog.publishSocialTitle")}
+                    >
+                      <Sparkles className="h-4 w-4" />
+                    </button>
                     <Link
                       href={withRemark(`/products/${product.slug}`, "dashboard")}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-surface-muted hover:text-foreground"

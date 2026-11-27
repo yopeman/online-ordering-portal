@@ -340,7 +340,7 @@ export const am: Dictionary = {
     removeAttachment: "አስወግድ",
     noAttachments: "ተያያዘዎች የለም",
     publishSocialTitle: "ወደ ማህበራዊ ሚዲያ ያጋሩ",
-    publishSocialDescription: "ይህንን አዲስ ምርት ወደ ማህበራዊ ሚዲያዎ ማጋራት ይፈልጋሉ?",
+    publishSocialDescription: "ይህንን ምርት ወደ ማህበራዊ ሚዲያዎ ማጋራት ይፈልጋሉ?",
     publishSocialHint: "ይህ በይዘት ፈጠራ መድረክዎ ላይ ከምርት ዝርዝሮች እና ምስል ጋር ረቂቅ ልጥፍ ይፈጥራል።",
     publishSocialButton: "ወደ ማህበራዊ ሚዲያ ያጋሩ",
     publishSocialSkip: "አሁን አይደለም",

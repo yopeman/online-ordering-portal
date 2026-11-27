@@ -341,7 +341,7 @@ export const ti: Dictionary = {
     removeAttachment: "አስወግድ",
     noAttachments: "ተያያዘዎች የለም",
     publishSocialTitle: "ናብ ማሕበራዊ ሚድያ ኣካፍል",
-    publishSocialDescription: "ነዚ ሓድሽ ፍርያት ናብ ማሕበራዊ ሚድያኻ ከተካፍሎ ትደሊ ዲኻ?",
+    publishSocialDescription: "ነዚ ፍርያት ናብ ማሕበራዊ ሚድያኻ ከተካፍሎ ትደሊ ዲኻ?",
     publishSocialHint: "እዚ ኣብ መድረኽ ምፍጣር ትሕዝቶኻ ምስ ዝርዝር ፍርያትን ምስልን ረቂቕ ጽሑፍ ይፈጥር።",
     publishSocialButton: "ናብ ማሕበራዊ ሚድያ ኣካፍል",
     publishSocialSkip: "ሕጂ ኣይኮነን",

@@ -342,7 +342,7 @@ export const aa: Dictionary = {
     removeAttachment: "Kal",
     noAttachments: "Attachment mali",
     publishSocialTitle: "Social Mediah Oobis",
-    publishSocialDescription: "Ta cusub mahsuul social mediah oobisam faxxaa?",
+    publishSocialDescription: "Ta mahsuul social mediah oobisam faxxaa?",
     publishSocialHint: "Tah content creation platformil mahsuul yaalo kee suura lih draft post takke.",
     publishSocialButton: "Social Mediah Oobis",
     publishSocialSkip: "Kaa ma axcin",
