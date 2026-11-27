@@ -142,13 +142,20 @@ export function PublishProductSocialModal({
                 {product.description}
               </p>
             ) : null}
+
+            {product.slug ? (
+              <p className="truncate text-xs text-muted-foreground/80 pt-0.5">
+                <span className="font-medium text-foreground/70">Link: </span>
+                <span className="text-primary font-mono">/products/{product.slug}</span>
+              </p>
+            ) : null}
           </div>
         </div>
 
         {/* Informational note */}
-        <div className="rounded-lg border border-primary-border/40 bg-primary-soft/40 p-3 text-xs text-foreground/80 leading-relaxed">
+        {/* <div className="rounded-lg border border-primary-border/40 bg-primary-soft/40 p-3 text-xs text-foreground/80 leading-relaxed">
           {t("catalog.publishSocialHint")}
-        </div>
+        </div> */}
 
         {/* Error message */}
         {error ? (

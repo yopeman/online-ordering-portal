@@ -9,6 +9,7 @@ import { Attachment, Business, Catalog, User, readCatalogDetails } from "@/lib/m
 import { countProducts, listAttachments } from "@/lib/queries";
 import { uniqueSlug } from "@/lib/slug";
 import { getTranslator } from "@/lib/i18n-server";
+import { withRemark } from "@/lib/remark";
 
 import type { ActionState } from "./businesses";
 
@@ -311,6 +312,7 @@ function formatProductText(product: {
   price: number;
   currency: string;
   details?: Record<string, unknown>;
+  orderUrl?: string;
 }): string {
   const lines: string[] = [
     product.name,
@@ -328,6 +330,10 @@ function formatProductText(product: {
     if (product.details.description) {
       lines.push(`Description: ${String(product.details.description)}`);
     }
+  }
+
+  if (product.orderUrl) {
+    lines.push(`\nOrder here: ${product.orderUrl}`);
   }
 
   return lines.join("\n");
@@ -366,6 +372,9 @@ export async function publishProductToSocialMediaAction(productId: string): Prom
     baseUrl = `http://${baseUrl}`;
   }
 
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const orderUrl = withRemark(`${appUrl}/products/${product.slug}`, "social");
+
   const productDetails = readCatalogDetails(product.details);
   const productTextContent = formatProductText({
     name: product.name,
@@ -373,6 +382,7 @@ export async function publishProductToSocialMediaAction(productId: string): Prom
     price: product.price,
     currency: product.currency,
     details: productDetails,
+    orderUrl,
   });
 
   let imageUrl = product.image || "";
