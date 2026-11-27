@@ -143,9 +143,9 @@ export function PublishBusinessSocialModal({
         </div>
 
         {/* Informational note */}
-        <div className="rounded-lg border border-primary-border/40 bg-primary-soft/40 p-3 text-xs text-foreground/80 leading-relaxed">
+        {/* <div className="rounded-lg border border-primary-border/40 bg-primary-soft/40 p-3 text-xs text-foreground/80 leading-relaxed">
           {t("business.publishSocialHint")}
-        </div>
+        </div> */}
 
         {/* Error message */}
         {error ? (
