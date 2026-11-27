@@ -7,7 +7,7 @@ import {
   ShoppingCart,
   ChartNoAxesCombined,
   UserCircle2,
-  Sparkles,
+  Megaphone,
   Loader2,
 } from "lucide-react";
 
@@ -78,18 +78,18 @@ export function UserMenu({ name, email, image, isAdmin }: UserMenuData) {
               ) : null}
             </span>
           ),
-          icon: Sparkles,
+          icon: Megaphone,
           onSelect: handleOpenContentCreator,
         },
         ...(isAdmin
           ? [
-              {
-                key: "admin",
-                label: t("nav.admin"),
-                icon: ShieldCheck,
-                href: "/admin",
-              },
-            ]
+            {
+              key: "admin",
+              label: t("nav.admin"),
+              icon: ShieldCheck,
+              href: "/admin",
+            },
+          ]
           : []),
         {
           key: "marketplace",
@@ -110,7 +110,7 @@ export function UserMenu({ name, email, image, isAdmin }: UserMenuData) {
                 "yope_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0";
               document.cookie =
                 "yope_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Secure; SameSite=None; Partitioned";
-            } catch {}
+            } catch { }
             window.location.replace("/api/auth/logout");
           },
         },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
+import { Megaphone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/components/providers/app-provider";
@@ -54,7 +54,7 @@ export function PublishBusinessSocialButton({
         aria-label={displayTitle}
         title={displayTitle}
       >
-        <Sparkles className="h-4 w-4 text-primary" />
+        <Megaphone className="h-4 w-4 text-primary" />
       </Button>
 
       <PublishBusinessSocialModal

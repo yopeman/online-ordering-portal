@@ -9,7 +9,7 @@ import {
   Package,
   QrCode,
   Share2,
-  Sparkles,
+  Megaphone,
   Store,
   Tag,
   X,
@@ -430,8 +430,8 @@ function ShareModalDialog({
                 variant={copied ? "subtle" : "primary"}
                 onClick={handleCopy}
                 className={`shrink-0 transition-all duration-200 ${copied
-                    ? "border-success/40 bg-success/15 text-success hover:bg-success/20"
-                    : ""
+                  ? "border-success/40 bg-success/15 text-success hover:bg-success/20"
+                  : ""
                   }`}
               >
                 {copied ? (
@@ -468,7 +468,7 @@ function ShareModalDialog({
                     {publishingSocial ? (
                       <Loader2 className="h-4 w-4 animate-spin text-primary" />
                     ) : (
-                      <Sparkles className="h-4 w-4 text-primary" />
+                      <Megaphone className="h-4 w-4 text-primary" />
                     )}
                   </div>
                   <span className="text-[11px] font-medium truncate max-w-full text-center">

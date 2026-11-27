@@ -9,7 +9,7 @@ import {
   ClipboardList,
   Plus,
   Rocket,
-  Sparkles,
+  Megaphone,
 } from "lucide-react";
 
 import { useApp } from "@/components/providers/app-provider";
@@ -251,7 +251,7 @@ export function OnboardingGuidance({
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-                <Sparkles className="h-3.5 w-3.5" />
+                <Megaphone className="h-3.5 w-3.5" />
                 <span>Orders Hub Launchpad</span>
               </div>
               <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -296,24 +296,22 @@ export function OnboardingGuidance({
               return (
                 <div
                   key={step.id}
-                  className={`flex flex-col gap-3 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${
-                    isCurrent
+                  className={`flex flex-col gap-3 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${isCurrent
                       ? "bg-primary-soft/30 border-l-4 border-l-primary"
                       : step.done
                         ? "opacity-90 hover:bg-surface-muted/30"
                         : "opacity-75 hover:opacity-100 hover:bg-surface-muted/20"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-start gap-3.5">
                     {/* Step Icon / Number */}
                     <div
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all ${
-                        step.done
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all ${step.done
                           ? "bg-success text-white shadow-xs"
                           : isCurrent
                             ? "bg-primary text-primary-foreground shadow-sm shadow-primary/30 ring-3 ring-primary/20"
                             : "border border-border bg-surface-muted text-muted-foreground"
-                      }`}
+                        }`}
                     >
                       {step.done ? <Check className="h-4 w-4 stroke-[3]" /> : step.id}
                     </div>
@@ -322,13 +320,12 @@ export function OnboardingGuidance({
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
                         <h3
-                          className={`text-sm font-semibold ${
-                            step.done
+                          className={`text-sm font-semibold ${step.done
                               ? "text-foreground line-through opacity-70"
                               : isCurrent
                                 ? "text-primary font-bold"
                                 : "text-foreground"
-                          }`}
+                            }`}
                         >
                           {t(step.titleKey)}
                         </h3>
@@ -368,7 +365,7 @@ export function OnboardingGuidance({
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
             {isAllComplete ? (
-              <Sparkles className="h-4.5 w-4.5 text-warning" />
+              <Megaphone className="h-4.5 w-4.5 text-warning" />
             ) : (
               <Rocket className="h-4.5 w-4.5" />
             )}
@@ -431,32 +428,29 @@ export function OnboardingGuidance({
               return (
                 <div
                   key={step.id}
-                  className={`flex flex-col gap-2 rounded-lg border p-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${
-                    isCurrent
+                  className={`flex flex-col gap-2 rounded-lg border p-3 transition-colors sm:flex-row sm:items-center sm:justify-between ${isCurrent
                       ? "border-primary/40 bg-surface shadow-xs"
                       : "border-border/60 bg-surface/80"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        step.done
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${step.done
                           ? "bg-success text-white"
                           : isCurrent
                             ? "bg-primary text-primary-foreground"
                             : "border border-border bg-surface-muted text-muted-foreground"
-                      }`}
+                        }`}
                     >
                       {step.done ? <Check className="h-3 w-3 stroke-[3]" /> : step.id}
                     </div>
                     <span
-                      className={`text-xs font-medium ${
-                        step.done
+                      className={`text-xs font-medium ${step.done
                           ? "text-muted-foreground line-through"
                           : isCurrent
                             ? "font-semibold text-primary"
                             : "text-foreground"
-                      }`}
+                        }`}
                     >
                       {t(step.titleKey)}
                     </span>

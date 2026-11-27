@@ -10,7 +10,7 @@ import {
   Paperclip,
   Pencil,
   Plus,
-  Sparkles,
+  Megaphone,
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
@@ -148,8 +148,8 @@ export function CatalogProductList({
                 type="button"
                 onClick={() => setViewMode("grid")}
                 className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer ${viewMode === "grid"
-                    ? "bg-surface-muted text-foreground font-medium shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
+                  ? "bg-surface-muted text-foreground font-medium shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
                   }`}
                 aria-label="Grid view"
                 title="Grid view"
@@ -160,8 +160,8 @@ export function CatalogProductList({
                 type="button"
                 onClick={() => setViewMode("list")}
                 className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer ${viewMode === "list"
-                    ? "bg-surface-muted text-foreground font-medium shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
+                  ? "bg-surface-muted text-foreground font-medium shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
                   }`}
                 aria-label="List view"
                 title="List view"
@@ -184,8 +184,8 @@ export function CatalogProductList({
       ) : null}
 
       {products.length > 0 &&
-      onboardingStats &&
-      onboardingStats.completedCount < onboardingStats.totalSteps ? (
+        onboardingStats &&
+        onboardingStats.completedCount < onboardingStats.totalSteps ? (
         <OnboardingGuidance
           variant="banner"
           stats={onboardingStats}
@@ -339,7 +339,7 @@ export function CatalogProductList({
                       aria-label={t("catalog.publishSocialTitle")}
                       title={t("catalog.publishSocialTitle")}
                     >
-                      <Sparkles className="h-4 w-4" />
+                      <Megaphone className="h-4 w-4" />
                     </button>
                     <Link
                       href={withRemark(`/products/${product.slug}`, "dashboard")}
@@ -463,7 +463,7 @@ export function CatalogProductList({
                       aria-label={t("catalog.publishSocialTitle")}
                       title={t("catalog.publishSocialTitle")}
                     >
-                      <Sparkles className="h-4 w-4" />
+                      <Megaphone className="h-4 w-4" />
                     </button>
                     <Link
                       href={withRemark(`/products/${product.slug}`, "dashboard")}

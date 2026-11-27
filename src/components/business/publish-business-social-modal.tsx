@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Loader2, Share2, Sparkles, Store } from "lucide-react";
+import { Loader2, Share2, Megaphone, Store } from "lucide-react";
 
 import { publishStoreToSocialMediaAction } from "@/app/actions/businesses";
 import { Badge } from "@/components/ui/badge";
@@ -67,7 +67,7 @@ export function PublishBusinessSocialModal({
       size="md"
       title={
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-primary" />
+          <Megaphone className="h-5 w-5 text-primary" />
           <span>{t("business.publishSocialTitle")}</span>
         </div>
       }
