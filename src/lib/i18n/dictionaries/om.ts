@@ -60,6 +60,8 @@ export const om: Dictionary = {
     showQr: "Koodii QR",
     hideQr: "QR dhoksi",
     shareVia: "Kanaan qoodi",
+    contentCreation: "Appii Qabiyyee",
+    publishing: "Maxxansaa jira...",
     moreOptions: "Filannoowwan dabalataa",
     remark: "Yaada / Mallattoo hordoffii",
     remarkHint: "Duula gabaa yookiin madda ajajaa hordofuuf liinkicha irratti yaada dabaladhaa.",

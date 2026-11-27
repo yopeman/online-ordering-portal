@@ -309,6 +309,7 @@ export function CatalogProductList({
                   <div className="mt-auto flex items-center justify-end gap-1.5 pt-4 border-t border-border/60">
                     <ShareProductButton
                       businessId={businessId}
+                      productId={product.id}
                       productName={product.name}
                       businessName={product.businessName || businessName}
                       description={product.description}
@@ -432,6 +433,7 @@ export function CatalogProductList({
                   <div className="flex items-center gap-2">
                     <ShareProductButton
                       businessId={businessId}
+                      productId={product.id}
                       productName={product.name}
                       businessName={product.businessName || businessName}
                       description={product.description}

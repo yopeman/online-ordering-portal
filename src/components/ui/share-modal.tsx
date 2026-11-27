@@ -9,12 +9,16 @@ import {
   Package,
   QrCode,
   Share2,
+  Sparkles,
   Store,
   Tag,
   X,
+  Loader2,
 } from "lucide-react";
 
 import { logShareActivityAction } from "@/app/actions/activity";
+import { publishProductToSocialMediaAction } from "@/app/actions/catalog";
+import { publishStoreToSocialMediaAction } from "@/app/actions/businesses";
 import { useTranslation } from "@/components/providers/app-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,6 +36,7 @@ export interface ShareModalProps {
   imageUrl?: string;
   isOwner?: boolean;
   businessId?: string;
+  productId?: string;
 }
 
 function subscribeToUrl(callback: () => void) {
@@ -74,11 +79,14 @@ function ShareModalDialog({
   imageUrl,
   isOwner = false,
   businessId,
+  productId,
 }: ShareModalProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [remark, setRemark] = useState("");
+  const [publishingSocial, setPublishingSocial] = useState(false);
+  const [socialError, setSocialError] = useState<string | null>(null);
   const rawUrl = useShareUrl(initialUrl);
   const lastLoggedRef = useRef<{ channel: string; time: number } | null>(null);
 
@@ -185,6 +193,37 @@ function ShareModalDialog({
       } catch (err: unknown) {
         if ((err as DOMException)?.name === "AbortError") return;
       }
+    }
+  };
+
+  const handleContentCreationShare = async () => {
+    setPublishingSocial(true);
+    setSocialError(null);
+
+    const slugFromUrl = initialUrl
+      ? initialUrl.split("?")[0].split("/").filter(Boolean).pop()
+      : undefined;
+
+    try {
+      let result: { ok: boolean; viewUrl?: string; error?: string };
+      if (type === "product") {
+        const target = productId || slugFromUrl || "";
+        result = await publishProductToSocialMediaAction(target);
+      } else {
+        const target = businessId || slugFromUrl || "";
+        result = await publishStoreToSocialMediaAction(target);
+      }
+
+      if (result.ok && result.viewUrl) {
+        logShare("content_creation");
+        window.location.href = result.viewUrl;
+      } else {
+        setSocialError(result.error || t("errors.generic"));
+        setPublishingSocial(false);
+      }
+    } catch (err) {
+      setSocialError(err instanceof Error ? err.message : t("errors.generic"));
+      setPublishingSocial(false);
     }
   };
 
@@ -415,7 +454,29 @@ function ShareModalDialog({
             <span className="text-xs font-medium text-muted-foreground">
               {t("common.shareVia")}
             </span>
-            <div className="grid grid-cols-4 gap-2">
+            <div className={`grid ${isOwner ? "grid-cols-5 gap-1.5 sm:gap-2" : "grid-cols-4 gap-2"}`}>
+              {/* Content Creation App (Owners Only) */}
+              {isOwner ? (
+                <button
+                  type="button"
+                  onClick={handleContentCreationShare}
+                  disabled={publishingSocial}
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-primary-border/60 bg-primary-soft/40 p-2 sm:p-2.5 text-foreground transition-all duration-150 hover:-translate-y-0.5 hover:border-primary hover:bg-primary-soft hover:text-primary cursor-pointer disabled:opacity-50"
+                  title={t("common.contentCreation")}
+                >
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                    {publishingSocial ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                    ) : (
+                      <Sparkles className="h-4 w-4 text-primary" />
+                    )}
+                  </div>
+                  <span className="text-[11px] font-medium truncate max-w-full text-center">
+                    {publishingSocial ? t("common.publishing") : t("common.contentCreation")}
+                  </span>
+                </button>
+              ) : null}
+
               {/* Telegram */}
               <button
                 type="button"
@@ -468,6 +529,14 @@ function ShareModalDialog({
                 <span className="text-[11px] font-medium">X</span>
               </button>
             </div>
+            {socialError ? (
+              <p
+                role="alert"
+                className="rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-xs text-danger"
+              >
+                {socialError}
+              </p>
+            ) : null}
           </div>
 
           {/* QR Code Section Toggle */}

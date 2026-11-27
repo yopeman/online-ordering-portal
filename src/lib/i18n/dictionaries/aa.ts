@@ -60,6 +60,8 @@ export const aa: Dictionary = {
     showQr: "QR koodi",
     hideQr: "QR qellis",
     shareVia: "Taanik qooda",
+    contentCreation: "Content App",
+    publishing: "Oobisaak yan...",
     moreOptions: "Mango doorit",
     remark: "Yaaba / Afeeca",
     remarkHint: "Daldal daddoos hinnay amrih madab xisaabissuh liinkil yaaba dabal.",

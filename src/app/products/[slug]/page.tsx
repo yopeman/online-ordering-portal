@@ -435,6 +435,7 @@ export default async function ProductPage({
 
           <ShareProductButton
             businessId={businessId}
+            productId={product.id}
             productName={product.name}
             businessName={business.name}
             description={shortDescription || product.name}

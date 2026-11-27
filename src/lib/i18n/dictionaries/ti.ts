@@ -60,6 +60,8 @@ export const ti: Dictionary = {
     showQr: "QR ኮድ",
     hideQr: "QR ሕባእ",
     shareVia: "በዚ ኣካፍል",
+    contentCreation: "ትሕዝቶ መተግበሪ",
+    publishing: "የካፍል ኣሎ...",
     moreOptions: "ተወሳኺ ኣማራጺታት",
     remark: "መዘኻኸሪ / መለለዪ",
     remarkHint: "ናይ ዕዳጋ ወፍርታት ወይ ናይ ትእዛዝ ምንጭታት ንምክትታል ኣብቲ ሊንክ መዘኻኸሪ ወስኹ።",

@@ -347,7 +347,10 @@ export async function publishProductToSocialMediaAction(productId: string): Prom
   const user = await requireUser();
   await connectDB();
 
-  const product = await Catalog.findById(productId);
+  const isObjectId = /^[0-9a-fA-F]{24}$/.test(productId);
+  const product = isObjectId
+    ? await Catalog.findById(productId)
+    : await Catalog.findOne({ slug: productId });
   if (!product) {
     return { ok: false, error: "Product not found." };
   }

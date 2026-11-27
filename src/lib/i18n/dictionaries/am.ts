@@ -60,6 +60,8 @@ export const am: Dictionary = {
     showQr: "QR ኮድ",
     hideQr: "QR ደብቅ",
     shareVia: "በዚህ አጋራ",
+    contentCreation: "ይዘት መተግበሪያ",
+    publishing: "በማጋራት ላይ...",
     moreOptions: "ተጨማሪ አማራጮች",
     remark: "ማስታወሻ / መለያ",
     remarkHint: "የግብይት ዘመቻዎችን ወይም የትዕዛዝ ምንጮችን ለመከታተል በሊንኩ ላይ የማስታወሻ መለያ ያክሉ።",

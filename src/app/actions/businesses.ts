@@ -360,7 +360,10 @@ export async function publishStoreToSocialMediaAction(businessId: string): Promi
   const user = await requireUser();
   await connectDB();
 
-  const business = await Business.findOne({ _id: businessId, owner: user.id });
+  const isObjectId = /^[0-9a-fA-F]{24}$/.test(businessId);
+  const business = isObjectId
+    ? await Business.findOne({ _id: businessId, owner: user.id })
+    : await Business.findOne({ slug: businessId, owner: user.id });
   if (!business) {
     return { ok: false, error: "Business not found or unauthorized." };
   }

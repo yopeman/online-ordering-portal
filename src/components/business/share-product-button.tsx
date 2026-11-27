@@ -8,6 +8,7 @@ import { ShareModal } from "@/components/ui/share-modal";
 
 export interface ShareProductButtonProps {
   businessId?: string;
+  productId?: string;
   productName: string;
   businessName?: string;
   description?: string;
@@ -25,6 +26,7 @@ export interface ShareProductButtonProps {
 
 export function ShareProductButton({
   businessId,
+  productId,
   productName,
   businessName,
   description = "",
@@ -66,6 +68,7 @@ export function ShareProductButton({
         open={open}
         onClose={() => setOpen(false)}
         businessId={businessId}
+        productId={productId}
         type="product"
         title={productName}
         subtitle={businessName}

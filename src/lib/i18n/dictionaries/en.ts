@@ -58,6 +58,8 @@ export const en = {
     showQr: "QR code",
     hideQr: "Hide QR",
     shareVia: "Share via",
+    contentCreation: "Content App",
+    publishing: "Publishing...",
     moreOptions: "More options",
     remark: "Remark / Tracking Tag",
     remarkHint: "Add a remark query to the link to track marketing campaigns or order sources.",
