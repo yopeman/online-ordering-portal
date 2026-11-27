@@ -308,6 +308,13 @@ export const aa: Dictionary = {
     settingsSubtitle: "Daldal baxxaqsa, amrih formi kee bayisiyya.",
     dangerZone: "Qawala daqaara",
     dangerZoneHint: "Daldal bayisam isi kaatolog, amritte kee taamâ taariik umman waktiik kelta.",
+    publishSocialTitle: "Dukaana Social Mediah Oobis",
+    publishSocialDescription: "Ta dukaana social mediah oobisam faxxaa?",
+    publishSocialHint: "Tah dukaana yaalo, suura kee maamiliin dukaana wagitan linki lih draft post takke.",
+    publishSocialButton: "Dukaana Social Mediah Oobis",
+    publishSocialSkip: "Kaa ma axcin",
+    publishSocialPublishing: "Oobisaak yan...",
+    publishSocialRedirecting: "Gacsaak yan...",
   },
   catalog: {
     createTitle: "Qusba badeeqat",

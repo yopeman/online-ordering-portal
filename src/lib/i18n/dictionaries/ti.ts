@@ -307,6 +307,13 @@ export const ti: Dictionary = {
     settingsSubtitle: "የትዕዛዝ ደረጃ ዝርዝር፣ የትዕዛዝ ቅጽ እና ማጥፋት።",
     dangerZone: "አደገኛ አካባቢ",
     dangerZoneHint: "ትዕዛዝ ደረጃ ሲጠፋ ካታሎጉ፣ ትዕዛዝዎቹና እንቅስቃሴዎቹ ሙሉ በሙሉ ይጠፋሉ።",
+    publishSocialTitle: "ድኳን ናብ ማሕበራዊ ሚድያ ኣካፍል",
+    publishSocialDescription: "ነዚ ድኳን ናብ ማሕበራዊ ሚድያኻ ከተካፍሎ ትደሊ ዲኻ?",
+    publishSocialHint: "እዚ ብዝርዝር ድኳንካ፣ ምስልን ዓማዊል ድኳንካ ዝፍትሹሉ መላግቦን ረቂቕ ጽሑፍ ይፈጥር።",
+    publishSocialButton: "ናብ ማሕበራዊ ሚድያ ኣካፍል",
+    publishSocialSkip: "ሕጂ ኣይኮነን",
+    publishSocialPublishing: "የካፍል ኣሎ...",
+    publishSocialRedirecting: "የመሓላልፍ ኣሎ...",
   },
   catalog: {
     createTitle: "አዲስ ምርት",

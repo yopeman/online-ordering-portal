@@ -14,6 +14,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { ShareBusinessButton } from "./share-business-button";
+import { PublishBusinessSocialButton } from "./publish-business-social-button";
 import type { BusinessListItem } from "@/lib/queries";
 import { formatNumber } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
@@ -338,6 +339,16 @@ export function BusinessOwnerCard({
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3">
           <div className="flex items-center gap-1">
             {shareButton}
+            <PublishBusinessSocialButton
+              businessId={business.id}
+              businessName={business.name}
+              slug={business.slug}
+              description={business.description}
+              category={business.category}
+              location={business.location}
+              imageUrl={business.image}
+              className="h-8 w-8 !p-0"
+            />
             <Link
               href={`/businesses/${business.id}/orders`}
               title={labels.orders}

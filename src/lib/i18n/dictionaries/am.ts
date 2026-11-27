@@ -306,6 +306,13 @@ export const am: Dictionary = {
     settingsSubtitle: "የትዕዛዝ ደረጃ ዝርዝር፣ የትዕዛዝ ቅጽ እና ማጥፋት።",
     dangerZone: "አደገኛ አካባቢ",
     dangerZoneHint: "ትዕዛዝ ደረጃ ሲጠፋ ካታሎጉ፣ ትዕዛዝዎቹና እንቅስቃሴዎቹ ሙሉ በሙሉ ይጠፋሉ።",
+    publishSocialTitle: "መደብርን ወደ ማህበራዊ ሚዲያ ያጋሩ",
+    publishSocialDescription: "ይህንን መደብር ወደ ማህበራዊ ሚዲያዎ ማጋራት ይፈልጋሉ?",
+    publishSocialHint: "ይህ በመደብር ዝርዝሮችዎ፣ ምስል እና ደንበኞች መደብሩን ለማየት በሚያስችላቸው አገናኝ ረቂቅ ልጥፍ ይፈጥራል።",
+    publishSocialButton: "ወደ ማህበራዊ ሚዲያ ያጋሩ",
+    publishSocialSkip: "አሁን አይደለም",
+    publishSocialPublishing: "በማጋራት ላይ...",
+    publishSocialRedirecting: "በማዛወር ላይ...",
   },
   catalog: {
     createTitle: "አዲስ ምርት",

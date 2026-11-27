@@ -6,11 +6,12 @@ import { redirect } from "next/navigation";
 import { logActivity } from "@/lib/activity";
 import { requireUser } from "@/lib/auth/guards";
 import { connectDB } from "@/lib/db";
-import { Activity, Attachment, Business, Catalog, Order, readContacts } from "@/lib/models";
+import { Activity, Attachment, Business, Catalog, Order, readContacts, readDetails } from "@/lib/models";
 import type { BusinessContact, BusinessDetails, OrderFormField } from "@/lib/models";
-import { countBusinesses } from "@/lib/queries";
+import { countBusinesses, listAttachments } from "@/lib/queries";
 import { uniqueSlug } from "@/lib/slug";
 import { getTranslator } from "@/lib/i18n-server";
+import { withRemark } from "@/lib/remark";
 
 export interface ActionState {
   ok: boolean;
@@ -335,4 +336,154 @@ export async function deleteBusinessAction(formData: FormData): Promise<void> {
   revalidatePath("/businesses");
   revalidatePath("/marketplace");
   redirect("/businesses");
+}
+
+function inferMimeType(url: string): string {
+  if (url.startsWith("data:")) {
+    const match = url.match(/^data:([^;]+);/);
+    if (match) return match[1];
+  }
+  const cleanUrl = url.split("?")[0].toLowerCase();
+  if (cleanUrl.endsWith(".png")) return "image/png";
+  if (cleanUrl.endsWith(".webp")) return "image/webp";
+  if (cleanUrl.endsWith(".gif")) return "image/gif";
+  if (cleanUrl.endsWith(".svg")) return "image/svg+xml";
+  if (cleanUrl.endsWith(".avif")) return "image/avif";
+  return "image/jpeg";
+}
+
+export async function publishStoreToSocialMediaAction(businessId: string): Promise<{
+  ok: boolean;
+  viewUrl?: string;
+  error?: string;
+}> {
+  const user = await requireUser();
+  await connectDB();
+
+  const business = await Business.findOne({ _id: businessId, owner: user.id });
+  if (!business) {
+    return { ok: false, error: "Business not found or unauthorized." };
+  }
+
+  let baseUrl = (process.env.CONTENT_CREATION_APP_BASE_URL || "").trim().replace(/\/+$/, "");
+  const apiKey = (process.env.CONTENT_CREATION_MS_INTEGRATION_API_KEY || "").trim();
+
+  if (!baseUrl || !apiKey) {
+    return {
+      ok: false,
+      error:
+        "Content creation service is not configured. Please set CONTENT_CREATION_APP_BASE_URL and CONTENT_CREATION_MS_INTEGRATION_API_KEY in .env.",
+    };
+  }
+
+  if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
+    baseUrl = `http://${baseUrl}`;
+  }
+
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const storeUrl = withRemark(`${appUrl}/store/${business.slug}`, "social");
+
+  const lines: string[] = [
+    business.name,
+    business.category ? `Category: ${business.category}` : null,
+    business.location ? `Location: ${business.location}` : null,
+  ].filter(Boolean) as string[];
+
+  const details = readDetails(business.details);
+  if (details.description && typeof details.description === "string") {
+    lines.push(`Description: ${details.description}`);
+  }
+  for (const [key, val] of Object.entries(details)) {
+    if (key !== "description" && val !== undefined && val !== null && val !== "") {
+      const label = key.charAt(0).toUpperCase() + key.slice(1);
+      lines.push(`${label}: ${Array.isArray(val) ? val.join(", ") : String(val)}`);
+    }
+  }
+
+  lines.push(`\nBrowse store: ${storeUrl}`);
+  const storeTextContent = lines.join("\n");
+
+  let imageUrl = business.image || "";
+  if (!imageUrl) {
+    const attachments = await listAttachments("business", business._id.toString());
+    const imgAtt = attachments.find((a) => a.kind === "image");
+    if (imgAtt) imageUrl = imgAtt.url;
+  }
+
+  if (imageUrl && imageUrl.startsWith("/")) {
+    imageUrl = `${appUrl}${imageUrl}`;
+  }
+
+  const detailsArray: Array<{
+    type: "text" | "image";
+    text?: string;
+    path?: string;
+    order: number;
+    mime_type?: string;
+  }> = [
+    {
+      type: "text",
+      text: storeTextContent,
+      order: 1,
+    },
+  ];
+
+  if (imageUrl) {
+    detailsArray.push({
+      type: "image",
+      path: imageUrl,
+      order: 2,
+      mime_type: inferMimeType(imageUrl),
+    });
+  }
+
+  const payload = {
+    name: user.name,
+    email: user.email,
+    content: {
+      title: business.name,
+      status: "draft" as const,
+      details: detailsArray,
+      detail: detailsArray,
+    },
+  };
+
+  try {
+    const res = await fetch(`${baseUrl}/api/v1/integrations/contents`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-API-Key": apiKey,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      let errMsg = `Failed to publish (${res.status})`;
+      try {
+        const errorJson = await res.json();
+        if (errorJson.detail) {
+          errMsg =
+            typeof errorJson.detail === "string"
+              ? errorJson.detail
+              : JSON.stringify(errorJson.detail);
+        } else if (errorJson.message) {
+          errMsg = errorJson.message;
+        }
+      } catch {}
+      return { ok: false, error: errMsg };
+    }
+
+    const data = await res.json();
+    if (!data.view_url) {
+      return { ok: false, error: "The response did not contain a valid view_url." };
+    }
+
+    return { ok: true, viewUrl: data.view_url };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to connect to Content Creation service.",
+    };
+  }
 }

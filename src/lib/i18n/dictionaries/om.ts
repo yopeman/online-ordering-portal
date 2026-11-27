@@ -310,6 +310,13 @@ export const om: Dictionary = {
     dangerZone: "Naannoo balaa",
     dangerZoneHint:
       "Daldalaan erga buqqame katalogiin, ajajaan hojii taariiffaan buqqamu.",
+    publishSocialTitle: "Suuqii Miidiyaa Hawaasaatti Maxxansaa",
+    publishSocialDescription: "Suuqii kana miidiyaa hawaasaa keessanitti maxxansuu barbaadduu?",
+    publishSocialHint: "Kun waraqaa ragaa suuqii, suuraa fi liinkii maamiltootni suuqii keessan ilaalan waliin wixinee uuma.",
+    publishSocialButton: "Miidiyaa Hawaasaatti Maxxansaa",
+    publishSocialSkip: "Amma miti",
+    publishSocialPublishing: "Maxxansaa jira...",
+    publishSocialRedirecting: "Qajeelchaa jira...",
   },
   catalog: {
     createTitle: "Meeshaa haaraa",

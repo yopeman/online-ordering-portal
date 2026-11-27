@@ -306,6 +306,13 @@ export const en = {
     settingsSubtitle: "Business details, order form and deletion.",
     dangerZone: "Danger zone",
     dangerZoneHint: "Deleting a business removes its catalog, orders and activity permanently.",
+    publishSocialTitle: "Publish Store to Social Media",
+    publishSocialDescription: "Would you like to publish this store to your social media?",
+    publishSocialHint: "This will create a draft post with your store details, image, and a link for customers to browse and order from your store.",
+    publishSocialButton: "Publish to Social Media",
+    publishSocialSkip: "Not now",
+    publishSocialPublishing: "Publishing...",
+    publishSocialRedirecting: "Redirecting...",
   },
   catalog: {
     createTitle: "New product",
