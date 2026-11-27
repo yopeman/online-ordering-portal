@@ -31,6 +31,10 @@ import {
   ProductFormModal,
   type ProductFormValues,
 } from "@/components/business/product-form-modal";
+import {
+  PublishProductSocialModal,
+  type PublishSocialProductInfo,
+} from "@/components/business/publish-social-modal";
 import type { OnboardingStats, ProductListItem } from "@/lib/queries";
 import type { ActionState } from "@/app/actions/businesses";
 
@@ -73,6 +77,7 @@ export function CatalogProductList({
   const { t } = useApp();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<CatalogRow | null>(null);
+  const [newlyCreatedProduct, setNewlyCreatedProduct] = useState<PublishSocialProductInfo | null>(null);
   const [error, setError] = useState<string | undefined>();
   const [pending, startTransition] = useTransition();
 
@@ -101,10 +106,14 @@ export function CatalogProductList({
 
     setError(undefined);
     startTransition(async () => {
+      const isCreate = !editing;
       const action = editing ? updateAction : createAction;
       const result = await action({ ok: false }, formData);
       if (result.ok) {
         setOpen(false);
+        if (isCreate && result.product) {
+          setNewlyCreatedProduct(result.product);
+        }
       } else {
         setError(result.error ?? t("errors.generic"));
       }
@@ -469,6 +478,15 @@ export function CatalogProductList({
           categories={availableCategories}
           busy={pending}
           error={error}
+        />
+      ) : null}
+
+      {newlyCreatedProduct ? (
+        <PublishProductSocialModal
+          open={Boolean(newlyCreatedProduct)}
+          onClose={() => setNewlyCreatedProduct(null)}
+          product={newlyCreatedProduct}
+          businessName={businessName}
         />
       ) : null}
     </div>

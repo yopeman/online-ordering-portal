@@ -343,6 +343,13 @@ export const om: Dictionary = {
     addAttachment: "Dabalaa dabalii",
     removeAttachment: "Buqqisi",
     noAttachments: "Daballaa hin jiran",
+    publishSocialTitle: "Miidiyaa Hawaasaatti Maxxansaa",
+    publishSocialDescription: "Oomisha haaraa kana miidiyaa hawaasaa keessanitti maxxansuu barbaadduu?",
+    publishSocialHint: "Kun waraqaa ragaa oomishaa fi suuraa waliin wixinee waltajjii uumuu qabiyyee keessan irratti uuma.",
+    publishSocialButton: "Miidiyaa Hawaasaatti Maxxansaa",
+    publishSocialSkip: "Amma miti",
+    publishSocialPublishing: "Maxxansaa jira...",
+    publishSocialRedirecting: "Qajeelchaa jira...",
   },
   orders: {
     title: "Ajaja",

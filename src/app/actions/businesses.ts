@@ -16,6 +16,17 @@ export interface ActionState {
   ok: boolean;
   error?: string;
   message?: string;
+  product?: {
+    id: string;
+    name: string;
+    slug: string;
+    category?: string;
+    description?: string;
+    price: number;
+    currency: string;
+    image?: string;
+    details?: Record<string, unknown>;
+  };
 }
 
 function str(value: FormDataEntryValue | null): string {

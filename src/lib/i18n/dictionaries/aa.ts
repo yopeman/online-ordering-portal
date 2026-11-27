@@ -341,6 +341,13 @@ export const aa: Dictionary = {
     addAttachment: "Attachment dabal",
     removeAttachment: "Kal",
     noAttachments: "Attachment mali",
+    publishSocialTitle: "Social Mediah Oobis",
+    publishSocialDescription: "Ta cusub mahsuul social mediah oobisam faxxaa?",
+    publishSocialHint: "Tah content creation platformil mahsuul yaalo kee suura lih draft post takke.",
+    publishSocialButton: "Social Mediah Oobis",
+    publishSocialSkip: "Kaa ma axcin",
+    publishSocialPublishing: "Oobisaak yan...",
+    publishSocialRedirecting: "Gacsaak yan...",
   },
   orders: {
     title: "Amritte",

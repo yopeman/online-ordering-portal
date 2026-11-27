@@ -339,6 +339,13 @@ export const am: Dictionary = {
     addAttachment: "ተያያዝ አክል",
     removeAttachment: "አስወግድ",
     noAttachments: "ተያያዘዎች የለም",
+    publishSocialTitle: "ወደ ማህበራዊ ሚዲያ ያጋሩ",
+    publishSocialDescription: "ይህንን አዲስ ምርት ወደ ማህበራዊ ሚዲያዎ ማጋራት ይፈልጋሉ?",
+    publishSocialHint: "ይህ በይዘት ፈጠራ መድረክዎ ላይ ከምርት ዝርዝሮች እና ምስል ጋር ረቂቅ ልጥፍ ይፈጥራል።",
+    publishSocialButton: "ወደ ማህበራዊ ሚዲያ ያጋሩ",
+    publishSocialSkip: "አሁን አይደለም",
+    publishSocialPublishing: "በማጋራት ላይ...",
+    publishSocialRedirecting: "በማዛወር ላይ...",
   },
   orders: {
     title: "ትዕዛዝዎች",

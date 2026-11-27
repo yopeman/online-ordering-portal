@@ -339,6 +339,13 @@ export const en = {
     addAttachment: "Add attachment",
     removeAttachment: "Remove",
     noAttachments: "No attachments",
+    publishSocialTitle: "Publish to Social Media",
+    publishSocialDescription: "Would you like to publish this new product to your social media?",
+    publishSocialHint: "This will create a draft post with your product details and image on your Content Creation platform.",
+    publishSocialButton: "Publish to Social Media",
+    publishSocialSkip: "Not now",
+    publishSocialPublishing: "Publishing...",
+    publishSocialRedirecting: "Redirecting...",
   },
   orders: {
     title: "Orders",
