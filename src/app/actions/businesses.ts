@@ -406,15 +406,47 @@ export async function publishStoreToSocialMediaAction(businessId: string): Promi
   lines.push(`\nBrowse store: ${storeUrl}`);
   const storeTextContent = lines.join("\n");
 
-  let imageUrl = business.image || "";
-  if (!imageUrl) {
-    const attachments = await listAttachments("business", business._id.toString());
-    const imgAtt = attachments.find((a) => a.kind === "image");
-    if (imgAtt) imageUrl = imgAtt.url;
+  // Collect all store images without duplicates
+  const imageUrls: string[] = [];
+  if (business.image && typeof business.image === "string" && business.image.trim()) {
+    imageUrls.push(business.image.trim());
   }
 
-  if (imageUrl && imageUrl.startsWith("/")) {
-    imageUrl = `${appUrl}${imageUrl}`;
+  const attachments = await Attachment.find({
+    parentEntity: "business",
+    parentId: business._id,
+    kind: "image",
+  })
+    .sort({ order: 1, createdAt: 1 })
+    .lean();
+
+  for (const att of attachments) {
+    if (att.url && typeof att.url === "string" && att.url.trim()) {
+      const trimmed = att.url.trim();
+      if (!imageUrls.includes(trimmed)) {
+        imageUrls.push(trimmed);
+      }
+    }
+  }
+
+  // If no store-specific images are found, include sample product images from the store
+  if (imageUrls.length === 0) {
+    const sampleProducts = await Catalog.find({
+      business: business._id,
+      image: { $exists: true, $ne: "" },
+    })
+      .limit(5)
+      .lean();
+    for (const p of sampleProducts) {
+      if (
+        p.image &&
+        typeof p.image === "string" &&
+        p.image.trim() &&
+        !imageUrls.includes(p.image.trim())
+      ) {
+        imageUrls.push(p.image.trim());
+      }
+    }
   }
 
   const detailsArray: Array<{
@@ -431,12 +463,16 @@ export async function publishStoreToSocialMediaAction(businessId: string): Promi
     },
   ];
 
-  if (imageUrl) {
+  let currentOrder = 2;
+  for (let rawUrl of imageUrls) {
+    if (rawUrl.startsWith("/")) {
+      rawUrl = `${appUrl}${rawUrl}`;
+    }
     detailsArray.push({
       type: "image",
-      path: imageUrl,
-      order: 2,
-      mime_type: inferMimeType(imageUrl),
+      path: rawUrl,
+      order: currentOrder++,
+      mime_type: inferMimeType(rawUrl),
     });
   }
 

@@ -388,16 +388,27 @@ export async function publishProductToSocialMediaAction(productId: string): Prom
     orderUrl,
   });
 
-  let imageUrl = product.image || "";
-  if (!imageUrl) {
-    const attachments = await listAttachments("catalog", product._id.toString());
-    const imgAtt = attachments.find((a) => a.kind === "image");
-    if (imgAtt) imageUrl = imgAtt.url;
+  // Collect all product images without duplicates
+  const imageUrls: string[] = [];
+  if (product.image && typeof product.image === "string" && product.image.trim()) {
+    imageUrls.push(product.image.trim());
   }
 
-  if (imageUrl && imageUrl.startsWith("/")) {
-    const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/+$/, "");
-    imageUrl = `${appUrl}${imageUrl}`;
+  const attachments = await Attachment.find({
+    parentEntity: "catalog",
+    parentId: product._id,
+    kind: "image",
+  })
+    .sort({ order: 1, createdAt: 1 })
+    .lean();
+
+  for (const att of attachments) {
+    if (att.url && typeof att.url === "string" && att.url.trim()) {
+      const trimmed = att.url.trim();
+      if (!imageUrls.includes(trimmed)) {
+        imageUrls.push(trimmed);
+      }
+    }
   }
 
   const detailsArray: Array<{
@@ -414,12 +425,16 @@ export async function publishProductToSocialMediaAction(productId: string): Prom
     },
   ];
 
-  if (imageUrl) {
+  let currentOrder = 2;
+  for (let rawUrl of imageUrls) {
+    if (rawUrl.startsWith("/")) {
+      rawUrl = `${appUrl}${rawUrl}`;
+    }
     detailsArray.push({
       type: "image",
-      path: imageUrl,
-      order: 2,
-      mime_type: inferMimeType(imageUrl),
+      path: rawUrl,
+      order: currentOrder++,
+      mime_type: inferMimeType(rawUrl),
     });
   }
 
